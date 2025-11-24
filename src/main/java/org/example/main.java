@@ -11,33 +11,33 @@ public class main {
         boolean salir = false;
 
         while (!salir) {
-            System.out.println("\n=== AGENDA ===");
-            System.out.println("1. Listar");
-            System.out.println("2. Buscar por día");
-            System.out.println("3. Buscar por nombre");
-            System.out.println("4. Añadir");
-            System.out.println("5. Eliminar");
-            System.out.println("6. Salir");
+            System.out.println(Constantes.MENU_TITULO);
+            System.out.println(Constantes.MENU_OPCION_1);
+            System.out.println(Constantes.MENU_OPCION_2);
+            System.out.println(Constantes.MENU_OPCION_3);
+            System.out.println(Constantes.MENU_OPCION_4);
+            System.out.println(Constantes.MENU_OPCION_5);
+            System.out.println(Constantes.MENU_OPCION_6);
 
             String opcion = sc.nextLine();
 
             switch (opcion) {
-                case "1":
+                case Constantes.OPCION_LISTAR:
                     for (cumpleAgenda c : repo.GetLista()) {
                         System.out.println(c.GetNombre());
                     }
                     break;
 
-                case "2":
-                    System.out.print("Día: ");
+                case Constantes.OPCION_BUSCAR_DIA:
+                    System.out.print(Constantes.INPUT_DIA);
                     int dia = Integer.parseInt(sc.nextLine());
                     for (cumpleAgenda c : repo.BuscarPorDia(dia)) {
                         System.out.println(c.GetNombre());
                     }
                     break;
 
-                case "3":
-                    System.out.print("Nombre: ");
+                case Constantes.OPCION_BUSCAR_NOMBRE:
+                    System.out.print(Constantes.INPUT_NOMBRE);
                     cumpleAgenda c = repo.BuscarPorNombre(sc.nextLine());
                     if (c != null) System.out.println(c.GetNombre());
                     break;
